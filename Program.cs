@@ -61,3 +61,38 @@ void AddScore(List<int> scores, int score)
     scores.Add(score);
 }
 
+
+
+Console.WriteLine($"\nСохранено результатов: {scores.Count}");
+Console.WriteLine($"Ошибок ввода результатов: {errors}");
+
+if (scores.Count == 0)
+{
+    Console.WriteLine("Список пуст");
+    Console.WriteLine("Сумма: 0");
+    Console.WriteLine("Среднее не вычисляется: список пуст");
+}
+else
+{
+    Console.WriteLine("Результаты:");
+    for (int i = 0; i < scores.Count; i++)
+    {
+        Console.WriteLine($"{i}: {scores[i]}");
+    }
+
+    int sum = SumScores(scores);
+    double avg = (double)sum / scores.Count;
+
+    Console.WriteLine($"Сумма: {sum}");
+    Console.WriteLine($"Среднее: {avg}");
+}
+
+int SumScores(List<int> scores)
+{
+    int sum = 0;
+    foreach (int s in scores)
+    {
+        sum += s;
+    }
+    return sum;
+}
